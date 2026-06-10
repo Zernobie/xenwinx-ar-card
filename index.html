@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Xenwinx AR Business Card</title>
+
+  <!-- A-Frame + AR.js -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ar.js@3.3.0/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+  <a-scene embedded arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
+    renderer="antialias: true; alpha: true">
+    <!-- ===== ASSETS ===== -->
+    <a-assets timeout="15000">
+      <!-- Videos -->
+      <video id="reel-video"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/Xenwinx%20Company%20Reel.mp4"
+        crossorigin="anonymous" loop muted playsinline preload="auto">
+      </video>
+      <video id="anim-video"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/Xenwinx%20Company%20Video.mp4"
+        crossorigin="anonymous" loop muted playsinline preload="auto">
+      </video>
+
+      <!-- 3D Social Button Models -->
+      <a-asset-item id="btn-discord"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/discord%203d%20model.glb"></a-asset-item>
+      <a-asset-item id="btn-instagram"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/instagram%203d%20model.glb"></a-asset-item>
+      <a-asset-item id="btn-linkedin"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/linkedin%203d%20model.glb"></a-asset-item>
+      <a-asset-item id="btn-website"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/website%203d%20model.glb"></a-asset-item>
+
+      <!-- 3D Company Logo -->
+      <a-asset-item id="logo-model"
+        src="https://cxvvicjtyhkynedezmag.supabase.co/storage/v1/object/public/logo/Company%20logo.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- ===== CAMERA + CURSOR ===== -->
+    <a-camera position="0 0 0">
+      <a-cursor fuse="true" fuse-timeout="1500" material="color: #00d4ff; shader: flat"
+        geometry="primitive: ring; radiusInner: 0.003; radiusOuter: 0.006"></a-cursor>
+    </a-camera>
+
+    <!-- ===== MARKER (your printed card) ===== -->
+    <a-marker type="pattern" url="marker.patt" smooth="true" smoothCount="10" smoothTolerance="0.01"
+      smoothThreshold="5">
+      <!-- Everything inside this entity will appear on the marker -->
+
+      <!-- Virtual card base (semi-transparent dark panel) -->
+      <a-plane position="0 0 0.01" width="1.2" height="0.6"
+        material="color: #0a0f1a; opacity: 0.85; shader: flat; side: double"></a-plane>
+
+      <!-- LEFT SIDE: Company Reel video -->
+      <a-video src="#reel-video" width="0.45" height="0.25" position="-0.35 0.1 0.03"
+        material="shader: flat; side: double"></a-video>
+
+      <!-- RIGHT SIDE: Animation video -->
+      <a-video src="#anim-video" width="0.45" height="0.25" position="0.35 0.1 0.03"
+        material="shader: flat; side: double"></a-video>
+
+      <!-- BOTTOM ROW: Social buttons (3D models that open links) -->
+      <a-entity gltf-model="#btn-discord" position="-0.35 -0.2 0.03" scale="0.15 0.15 0.15" class="social-btn"
+        data-url="https://discord.gg/WTvSSWPDzX"></a-entity>
+      <a-entity gltf-model="#btn-instagram" position="-0.12 -0.2 0.03" scale="0.15 0.15 0.15" class="social-btn"
+        data-url="https://www.instagram.com/xenwinx_studio/"></a-entity>
+      <a-entity gltf-model="#btn-linkedin" position="0.11 -0.2 0.03" scale="0.15 0.15 0.15" class="social-btn"
+        data-url="https://www.linkedin.com/in/zernobie-winkworth/"></a-entity>
+      <a-entity gltf-model="#btn-website" position="0.34 -0.2 0.03" scale="0.15 0.15 0.15" class="social-btn"
+        data-url="https://www.xenwinx.com"></a-entity>
+
+    </a-marker>
+
+    <!-- ===== ROTATING 3D COMPANY LOGO (above marker, independent) ===== -->
+    <a-entity gltf-model="#logo-model" position="0 0.35 0.1" scale="0.25 0.25 0.25"
+      animation="property: rotation; to: 0 360 0; dur: 8000; loop: true; easing: linear" visible="true"></a-entity>
+
+    <!-- Lighting -->
+    <a-light type="ambient" intensity="0.9"></a-light>
+    <a-light type="directional" position="0.5 1 0.5" intensity="0.5"></a-light>
+  </a-scene>
+
+  <script>
+    // Social buttons: open URL on click
+    document.querySelectorAll('.social-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (evt) {
+        evt.stopPropagation();
+        var url = this.getAttribute('data-url');
+        if (url) {
+          window.open(url, '_blank');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
